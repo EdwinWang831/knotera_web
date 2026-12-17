@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knotera · 个人知识演化引擎</title>
+<style>
+html,body{margin:0;height:100%;background:#efebe4;color:#211c18;font:16px/1.6 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;cursor:crosshair}
+header{position:fixed;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);top:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{font:italic 500 22px/1 Newsreader,Georgia,serif}
+header nav{display:flex;gap:26px;font-size:14px;color:#6b6259;pointer-events:auto}
+header nav a{color:inherit;text-decoration:none}
+.copy{position:fixed;left:clamp(16px,6vw,96px);top:clamp(76px,13vh,140px);max-width:min(520px,88vw);pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:#8a7f72}
+h1{font:600 clamp(36px,5vw,72px)/1.15 "Songti SC","Noto Serif SC",serif;margin:10px 0 0;letter-spacing:.02em}
+.copy p{margin:16px 0 0;color:#6b6259;font-size:clamp(15px,1.2vw,18px);max-width:30em}
+.cta{display:inline-block;margin-top:24px;padding:11px 22px;border-radius:999px;background:#211c18;color:#f6f2ea;text-decoration:none;font-size:15px;pointer-events:auto}
+.tag{position:fixed;pointer-events:none;font-size:13px;color:#211c18;background:rgba(255,253,248,.88);border:1px solid rgba(33,28,24,.08);border-radius:999px;padding:3px 10px;transform:translate(14px,-130%);opacity:0;transition:opacity .25s;white-space:nowrap}
+.tag small{color:#8a7f72;margin-left:6px}
+.hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:#8a7f72;letter-spacing:.08em}
+</style></head><body>
+<canvas id="c" aria-label="一块针阵：几千根小针排成行，每一行是一个概念。它慢慢升起，长成一个读者的形状；鼠标划过会留下渐渐消失的痕迹，按一下会激起一圈涟漪并留下印记。"></canvas>
+<header><span class="brand">knotera</span><nav><a href="#">产品</a><a href="#">关于</a><a href="https://book.knotera.cn">登录</a></nav></header>
+<div class="copy">
+  <div class="eyebrow">个人知识演化引擎</div>
+  <h1>越用，越懂你。</h1>
+  <p>你的每一次划线、提问、弄懂，都会在这里留下痕迹。时间久了，它长成你的样子，AI 照着它回答你。</p>
+  <a class="cta" href="https://book.knotera.cn">开始阅读</a>
+</div>
+<div class="tag" id="tag"></div>
+<div class="hint">划过它，或者按一下</div>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+import { mount } from './pins.js';
+const tag = document.getElementById('tag');
+addEventListener('pointermove', e => { tag.style.left = e.clientX + 'px'; tag.style.top = e.clientY + 'px'; });
+window.pins = mount(document.getElementById('c'), {onKnot: name => {
+  if (!name) { tag.style.opacity = 0; return; }
+  tag.innerHTML = `${name}<small>一个结</small>`; tag.style.opacity = 1;
+}});
+</script>
+</body></html>

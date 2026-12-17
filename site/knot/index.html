@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knotera · 第 4 镜：一个结</title>
+<style>
+html,body{margin:0;height:100%;background:#15110c;color:#efe6d4;font:15px/1.6 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(8,6,4,.75) 100%)}
+.cap{position:fixed;left:0;right:0;bottom:13vh;text-align:center;font:500 clamp(18px,2.4vw,30px)/1.5 "Songti SC","Noto Serif SC",serif;letter-spacing:.08em;opacity:0;transition:opacity 1.1s ease;padding:0 16px}
+.cap.on{opacity:1}
+.cap small{display:block;font-size:.5em;letter-spacing:.2em;color:#a8987c;margin-top:.4em}
+.legend{position:fixed;left:20px;top:18px;font-size:12px;color:#a8987c;display:flex;gap:14px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.ctl{position:fixed;right:20px;bottom:18px;display:flex;gap:10px;align-items:center;font-size:12px;color:#a8987c}
+.ctl button{background:rgba(255,255,255,.04);color:#efe6d4;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+.ctl input{width:140px;accent-color:#f2b54e}
+</style></head><body>
+<canvas id="c" aria-label="一根由教材、课件、习题三股拧成的绳，打成一个结，拉紧时发光，久不复习又慢慢松开"></canvas>
+<div class="vignette"></div>
+<div class="legend" id="legend"></div>
+<div class="cap" id="cap"></div>
+<div class="ctl"><button id="play">暂停</button><label>把握 <input type="range" id="hold" min="0" max="1" step=".01" value="1"></label></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+import { mount } from './knot.js';
+const CAPS = {
+  pull: ['讲到“上极限”的每一页，被系在一起。', '教材 · 课件 · 习题'],
+  loosen: ['三天不碰，就开始松了。', ''],
+  slip: ['', ''],
+};
+const cap = document.getElementById('cap');
+const show = ph => { const c = CAPS[ph]; if (!c) return; cap.classList.remove('on');
+  if (c[0]) setTimeout(() => { cap.innerHTML = c[0] + (c[1] ? `<small>${c[1]}</small>` : ''); cap.classList.add('on'); }, 250); };
+const k = mount(document.getElementById('c'), {onPhase: show}); window.knot = k;
+document.getElementById('legend').innerHTML = k.strands.map(s => `<span><i style="background:#${s.color.toString(16).padStart(6, '0')}"></i>${s.name}</span>`).join('');
+const play = document.getElementById('play'), hold = document.getElementById('hold');
+let on = true;
+play.onclick = () => { on = !on; k.play(on); play.textContent = on ? '暂停' : '播放'; };
+hold.oninput = () => { on = false; play.textContent = '播放'; k.hold(+hold.value); cap.innerHTML = `把握 ${(+hold.value).toFixed(2)}`; cap.classList.add('on'); };
+</script>
+</body></html>

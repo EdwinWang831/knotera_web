@@ -1,0 +1,30 @@
+const {webkit}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict'),path=require('node:path');
+const base=process.env.KNOTERA_BASE||'http://127.0.0.1:8871';
+if(!/^http:\/\/(127\.0\.0\.1|localhost):/.test(base))throw Error('Local fixture required');
+(async()=>{const b=await webkit.launch();try{
+ const p=await b.newPage({viewport:{width:1380,height:900},reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const open=async()=>{await p.goto(base+'/course-library-v2/knotera.html',{waitUntil:'networkidle'});await p.locator('#shelfBtn').click();await p.locator('.sring',{hasText:'分析课程'}).evaluate(el=>el.click());await p.locator('#subj h2',{hasText:'分析课程'}).waitFor();};
+ await open();
+ const sub=p.locator('#subj'),group=k=>sub.locator(`[data-category-group="${k}"]`);
+ assert.equal(await group('textbook').count(),1);assert.equal(await group('slides').count(),1);
+ await group('textbook').locator('summary').click();assert.equal(await group('textbook').getAttribute('open'),null);
+ await sub.locator('[data-category-filter="slides"]').click();assert.equal(await sub.locator('.material-group').count(),1);
+ await sub.locator('[data-category-filter=""]').click();assert.equal(await group('textbook').getAttribute('open'),null,'collapse survives filtering');
+ await group('slides').locator('[data-mmore]').click();await sub.locator('[data-mcat="board"]').click();
+ await group('board').waitFor();assert.equal(await group('slides').count(),0);
+ assert.equal(await sub.locator('[data-mcat]').count(),8);
+ await sub.locator('[data-upload-category]').selectOption('notes');
+ const chooser=p.waitForEvent('filechooser');await sub.locator('[data-putpdf]').click();await(await chooser).setFiles(path.join(process.env.FIXTURE_DIR,'第三讲.pdf'));
+ await group('notes').waitFor({timeout:30000});assert.match(await group('notes').textContent(),/第三讲/);
+ await sub.locator('[data-category-filter="notes"]').click();assert.equal(await sub.locator('.material-group').count(),1);
+ await p.reload({waitUntil:'networkidle'});
+ if(!await sub.isVisible()){await p.locator('#shelfBtn').click();await p.locator('.sring',{hasText:'分析课程'}).evaluate(el=>el.click());}
+ await group('notes').waitFor();await group('board').waitFor();
+ await p.waitForTimeout(800);await p.screenshot({path:'/tmp/knotera-categories-desktop.png'});
+ await p.setViewportSize({width:390,height:844});await p.waitForTimeout(500);
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ const overflow=await sub.locator('.category-filters').evaluate(el=>el.scrollWidth>el.clientWidth+1);assert.equal(overflow,false);
+ await p.screenshot({path:'/tmp/knotera-categories-phone.png'});assert.deepEqual(errors,[]);
+ console.log('Categories passed: grouping/counts, collapse/filter, move category, upload choice, reload persistence and phone layout');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});

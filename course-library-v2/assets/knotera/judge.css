@@ -1,0 +1,126 @@
+/* The judges' demo around the reader (assets/knotera/judge.js), in the iPad app's paper vocabulary (assets/knotera/paper.css):
+   one sample, so no shelf, compare, search or translation; the book folds as the app's does; 「林」 where 「我」 is, 「?」
+   over it; a first card, a walk-through, a hint on the page, suggested questions over 「问这一页」, and under an answer
+   what of 小林's record it was told. */
+
+/* what the demo does not have */
+.judge #cmpBtn, .judge #findBtn, .judge #frameBtn, .judge #meBtn,
+.judge .translation-tabs, .judge [data-mark-translate], .judge .grab { display: none !important; }
+.judge #shelfBtn { pointer-events: none; }
+
+/* 「林」: the iPad app's 「我」 circle, accent while his panel is open; 「?」 over it walks through the demo again */
+.judge .judge-me { margin-top: 10px; }
+.judge .judge-help { font-weight: 600; }
+.judge .judge-me[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1.2px var(--accent); }
+
+/* 小林's panel: a 360 sheet beside the margin (at the foot on a phone) */
+.jpanel { position: fixed; z-index: 40; width: 360px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain;
+  padding: 16px 18px 14px; border-radius: 18px; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--hair), var(--lift);
+  font: 13px/1.6 var(--ui); animation: jrise .22s var(--spring); }
+.jpanel[hidden] { display: none; }
+@keyframes jrise { from { opacity: 0; transform: translateY(6px) scale(.985); } }
+.jpanel header { display: flex; align-items: baseline; gap: 10px; }
+.jpanel header b { font: 600 20px/1.3 var(--serif); }
+.jpanel header span { color: var(--muted); font-size: 12px; }
+.jpanel .jsum { margin: 6px 0 4px; color: var(--ink-2); font-size: 13px; }
+.jpanel section { padding: 12px 0 2px; border-top: 1px solid var(--hair); margin-top: 10px; }
+.jpanel h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; font: 600 15px/1.4 var(--serif); }
+.jpanel h3 small { font: 400 12px var(--ui); color: var(--muted); }
+.jpanel h3 .red { color: var(--red); }
+.jpanel ul { list-style: none; margin: 0; padding: 0; }
+.jbeliefs li { display: grid; gap: 1px; padding: 6px 0 6px 12px; border-left: 3px solid var(--accent); margin: 4px 0; }
+.jbeliefs li:first-child { border-left-color: var(--q, #ef9a8f); }
+.jbeliefs li b { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.jbeliefs li span { color: var(--ink-2); font: 14px/1.6 var(--kai, var(--ui)); }
+.jbeliefs li.gone { opacity: .5; } .jbeliefs li.gone span { text-decoration: line-through; }
+.jbeliefs li em { font-style: normal; font-size: 11px; color: var(--ok-ink); }
+.jqs button { display: grid; gap: 1px; width: 100%; padding: 6px 8px 6px 12px; margin: 2px 0; border-radius: 10px; text-align: left; box-shadow: inset 3px 0 0 var(--q, #ef9a8f); }
+.jqs li.ok button { box-shadow: inset 3px 0 0 var(--ok, #8cc9a4); }
+.jqs button:hover { background: var(--hair); }
+.jqs span { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+.jqs small { color: var(--muted); font-size: 11.5px; }
+.jqs li.ok small { color: var(--ok-ink); }
+.jseg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--hair); }
+.jseg button { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; color: var(--ink-2); }
+.jseg button[aria-checked="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.jfoot p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.jfoot p b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.jfoot div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.jbtn { height: 38px; padding: 0 18px; border-radius: 19px; background: var(--pen); color: var(--surface); font-size: 14px; font-weight: 500;
+  box-shadow: 0 6px 14px -8px var(--pen); transition: transform .12s; }
+.jbtn:active { transform: scale(.97); }
+.jlink { color: var(--pen); font-size: 13px; text-decoration: none; }
+.jlink:hover { text-decoration: underline; }
+
+/* the hint on the page: a glass capsule at the top of the source, the steps as dots */
+.jhint { position: absolute; z-index: 9; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px);
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 22px; background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 1px var(--hair), 0 10px 24px -14px rgb(0 0 0 / .45); color: var(--ink); font-size: 13px; line-height: 1.5;
+  animation: jrise .3s var(--spring); }
+.jhint[hidden] { display: none; }
+.jhint .jdots { display: flex; gap: 4px; flex: none; }
+.jhint .jdots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.jhint .jdots i.on { background: var(--accent); }
+.jhint .jtext { min-width: 0; }
+.jhint .jx { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--hair); }
+.jhint .jx:hover { color: var(--ink); background: var(--hair); }
+.jhint.all .jtext { color: var(--ok-ink); }
+
+/* the first card: a sheet of paper on the desk, as the iPad app's sign-in card */
+#judgeWelcome { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgb(20 16 10 / .28); animation: jfade .25s ease-out; }
+@keyframes jfade { from { opacity: 0; } }
+.jcard { width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 26px 28px 22px; border-radius: 20px; background: var(--sheet); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--hair), var(--lift); animation: jrise .35s var(--spring); }
+.jcard h2 { margin: 0 0 8px; font: 600 26px/1.3 var(--serif); }
+.jcard p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.jcard .jlead { margin-bottom: 20px; color: var(--ink); }
+.jcard ol { list-style: none; margin: 0 0 18px; padding: 0; }
+.jcard li { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--hair); font-size: 14px; }
+.jcard li b { font: 600 17px var(--serif); color: var(--accent); }
+.jcard li span { color: var(--ink-2); }
+.jcard .jacts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* the suggested questions: 「推荐」 at the start of 「问这一页」, and the list it opens above it */
+.judge .dock:has(.jsuggest) { padding-left: 6px; }
+.judge .dock .jsuggest { flex: none; width: auto; height: 32px; display: block; padding: 0 12px; border-radius: 16px; background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 500; }
+.judge .dock .jsuggest[aria-expanded="true"] { background: var(--accent); color: var(--surface); }
+.jmenu { position: absolute; left: 50%; bottom: 70px; z-index: 4; transform: translateX(-50%); width: min(440px, calc(100% - 40px)); max-height: 60%; overflow: auto;
+  padding: 8px; border-radius: 16px; background: var(--sheet); box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -20px rgb(0 0 0 / .45); animation: jrise .2s var(--spring); }
+.jmenu[hidden] { display: none; }
+.jmenu h4 { margin: 6px 8px 2px; font: 500 11px/1.6 var(--ui); letter-spacing: .08em; color: var(--muted); }
+.jmenu button { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; padding: 7px 10px; border-radius: 10px; text-align: left;
+  color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.jmenu button:hover { background: var(--hair); color: var(--ink); }
+.jmenu button small { flex: none; color: var(--muted); font-size: 11.5px; }
+
+/* under an answer: what of 小林's record it was told; over an answer prepared beforehand: that it is one */
+.learnt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 8px 0 2px; font-size: 12px; }
+.learnt small { width: 100%; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+.learnt span { padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+.prepared { margin: 4px 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; line-height: 1.6; }
+.qacts .still { color: var(--red); }
+.qacts .still small { margin-left: 5px; padding: 0 5px; border-radius: 8px; background: var(--red-soft); font-size: 11px; }
+
+/* the walk-through: the page dimmed but for what to look at or press, a ring round that, and a card beside it */
+.jtour { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.jtour svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jtour mask g rect { fill: #000; }
+.jtour .jtour-shade { fill: rgb(20 16 10 / .46); }
+.jtour .jtour-rings rect { fill: none; stroke: var(--accent); stroke-width: 2; animation: jring 1.6s ease-in-out infinite; }
+@keyframes jring { 50% { stroke-opacity: .3; } }
+.jtour-card { position: fixed; width: 320px; padding: 14px 16px 12px; border-radius: 16px; background: var(--sheet); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--hair), var(--lift); pointer-events: auto; font: 14px/1.7 var(--ui); animation: jrise .25s var(--spring); }
+@media (max-width: 760px) { .jtour-card { width: auto; } }   /* a phone: across the foot or the top */
+.jtour-card p { margin: 0 0 12px; }
+.jtour-card .jtour-why { margin-top: -4px; color: var(--red); font-size: 13px; }
+.jtour-n { margin-bottom: 4px; color: var(--muted); font-size: 11.5px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.jtour-acts { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.jtour-acts .jbtn { height: 34px; padding: 0 16px; font-size: 13.5px; }
+.jtour-wait { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; }
+.jtour-wait i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: jspin .8s linear infinite; }
+@keyframes jspin { to { transform: rotate(360deg); } }
+.jtour-card.nudge { animation: jnudge .35s; }
+@keyframes jnudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .jtour .jtour-rings rect, .jtour-card, .jtour-wait i { animation: none; } }

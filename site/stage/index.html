@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>knotera · 个人知识演化引擎</title>
+<style>
+html,body{margin:0;height:100%;background:#efebe4;color:#211c18;font:16px/1.6 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+header{position:fixed;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);top:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{font:italic 500 22px/1 Newsreader,Georgia,serif}
+header nav{display:flex;gap:26px;font-size:14px;color:#6b6259;pointer-events:auto}
+header nav a{color:inherit;text-decoration:none}
+.copy{position:fixed;left:clamp(16px,5vw,64px);top:clamp(70px,10vh,110px);max-width:min(620px,88vw);pointer-events:none}
+.copy>*{opacity:0;transform:translateY(14px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.copy>*:nth-child(2){animation-delay:.12s}.copy>*:nth-child(3){animation-delay:.24s}.copy>*:nth-child(4){animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:#8a7f72}
+h1{font:600 clamp(34px,4.4vw,64px)/1.15 "Songti SC","Noto Serif SC",serif;margin:8px 0 0;letter-spacing:.02em}
+.copy p{margin:14px 0 0;color:#6b6259;font-size:clamp(15px,1.15vw,17px);max-width:34em}
+.cta{display:inline-block;margin-top:20px;padding:10px 22px;border-radius:999px;background:#211c18;color:#f6f2ea;text-decoration:none;font-size:15px;pointer-events:auto}
+#labels{position:fixed;inset:0;pointer-events:none}
+.row-label{position:absolute;left:0;top:0;font-size:12.5px;color:#6b6259;white-space:nowrap;padding-top:6px;opacity:0}
+.row-label.stuck{color:#b8434c}
+.tag{position:fixed;pointer-events:none;font-size:13px;color:#211c18;background:rgba(255,253,248,.9);border:1px solid rgba(33,28,24,.08);border-radius:999px;padding:3px 10px;transform:translate(14px,-130%);opacity:0;transition:opacity .25s;white-space:nowrap}
+.legend{position:fixed;left:clamp(16px,5vw,64px);bottom:26px;font-size:12.5px;color:#8a7f72;line-height:1.8;pointer-events:none}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 0;vertical-align:-1px}
+.legend i+span{margin-right:14px}
+</style></head><body>
+<canvas id="c" aria-label="一台 iPad 显示着 knotera 的双页阅读器：左边是教材第 1 页，有黄色和粉色的划线；右边是“你的第 1 页”，有一张批注卡和一张还没弄懂的疑问卡。旁边的桌面上是一张知识地图：一块针阵，每一列是一个知识点，针越高越熟，粉色的凹陷是卡住的地方。"></canvas>
+<header><span class="brand">knotera</span><nav><a href="#">产品</a><a href="#">关于</a><a href="https://book.knotera.cn">登录</a></nav></header>
+<div class="copy">
+  <div class="eyebrow">knotera · 个人知识演化引擎</div>
+  <h1>先懂你，再回答你。</h1>
+  <p>你在书上划线、提问、弄懂，knotera 把它们记在一张知识地图上。AI 回答之前，先看它。</p>
+  <a class="cta" href="https://book.knotera.cn">开始阅读</a>
+</div>
+<div id="labels"></div>
+<div class="tag" id="tag"></div>
+<div class="legend">右边是你的知识地图：每一列是一个知识点<br><i style="background:#e2a73a"></i><span>越高越熟</span><i style="background:#d7646b"></i><span>卡住的地方</span></div>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="module">
+import { mount } from './stage.js';
+const tag = document.getElementById('tag');
+addEventListener('pointermove', e => { tag.style.left = e.clientX + 'px'; tag.style.top = e.clientY + 'px'; });
+window.stage = mount(document.getElementById('c'), {labelLayer: document.getElementById('labels'), onRow: name => {
+  if (!name) { tag.style.opacity = 0; return; }
+  tag.textContent = name; tag.style.opacity = 1;
+}});
+</script>
+</body></html>

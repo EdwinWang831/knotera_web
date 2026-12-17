@@ -1,0 +1,20 @@
+const fs = require('fs'), path = require('path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {cachedFont} = require('./fonts.cjs');
+const DIR = path.join(__dirname, '..', '..'), OUTROOT = process.env.ARTIFACT_DIR || path.join(require('os').tmpdir(), 'knotera-check'), OUT = path.join(OUTROOT, 'home');
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mjs': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2'};
+(async () => {
+  const b = await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {})});
+  const ctx = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: process.argv[2] || 'light'});
+  await ctx.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, async r => { const u = r.request().url(); try { return r.fulfill({path: cachedFont(u), contentType: u.includes('googleapis') ? 'text/css' : 'font/woff2', headers: {'access-control-allow-origin': '*'}}); } catch { return r.abort(); } });
+  await ctx.route('http://duo.test/**', r => { const p = decodeURIComponent(new URL(r.request().url()).pathname).slice(1) || 'knotera.html', f = path.join(DIR, p);
+    return fs.existsSync(f) ? r.fulfill({path: f, contentType: TYPES[path.extname(f)]}) : r.fulfill({status: 404}); });
+  const pg = await ctx.newPage(); let errors = 0; pg.on('pageerror', e => { errors++; console.log('pageerror', e.message); });
+  await pg.goto('http://duo.test/knotera.html'); await pg.waitForTimeout(2500);
+  await pg.tap('#shelfBtn'); await pg.waitForTimeout(2500); await pg.screenshot({path: path.join(OUT, 'phone-rings.png')});
+  await pg.tap('.sring[data-sub="ma"]', {force: true}); await pg.waitForTimeout(1200); await pg.screenshot({path: path.join(OUT, 'phone-subj.png')});
+  await pg.evaluate(() => document.querySelector('.subj').scrollTop = 400); await pg.waitForTimeout(300); await pg.screenshot({path: path.join(OUT, 'phone-subj2.png')});
+  await pg.tap('.cont'); await pg.waitForTimeout(2200); await pg.screenshot({path: path.join(OUT, 'phone-read.png')});
+  console.log('phone errors', errors, await pg.evaluate(() => ({home: !document.getElementById('home').hidden, fold: document.getElementById('foldLabel').textContent})));
+  await b.close();
+})();

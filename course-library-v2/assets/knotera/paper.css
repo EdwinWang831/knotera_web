@@ -1,0 +1,105 @@
+/* the iPad app's paper reader on the web reader: the book is two leaves of paper on a warm desk, not a folding device; under
+   the lamp the whole book is the same paper in the same light; marks are marker strokes in pigments; notes are in Kaiti,
+   headings and answers in Songti; the source's tools float on the page. The values are the app's (the iPad app
+   docs/visual/VISUAL_SPEC.md「和网页不同的地方」, KnoteraTheme.swift). Applies under <html class="paper-book">: the judges'
+   demo turns it on (assets/knotera/judge.js); knotera.html reads the class for the few things drawn by script. */
+
+/* ---------- 清晨: the desk is warm paper, the marks pigments ---------- */
+:root.paper-book {
+  --page-bg: radial-gradient(ellipse 95% 90% at 55% 50%, transparent 58%, rgb(72 56 36 / .10)), radial-gradient(120% 100% at 50% 30%, #efebe4, #d8d1c5);
+  --shelf: radial-gradient(120% 100% at 50% 30%, #efebe4, #d8d1c5);
+  --dotc: rgb(84 68 48 / .17); --pool: rgb(253 249 241 / .5); --dusk: rgb(70 54 36 / .08); --refl: rgb(70 52 30 / .16);
+  --key: #f6c94f; --q: #ef9a8f; --ok: #8cc9a4; --link: #c3aee0;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --kai: "Kaiti SC", "STKaiti", "KaiTi", "KaiTi_GB2312", "BiauKai", var(--serif);
+  --paper-edge: rgb(60 45 25 / .16); --leaf-under: #e9e5dd; --gutter-a: .10;
+}
+
+/* ---------- 灯下: outside the book stays the lamplit dark; the book is the morning's paper, dimmed and warmed by the
+   factors the page images are (brightness(.8) sepia(.1) ≈ red × .828, green × .816, blue × .795) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root.paper-book:not([data-theme="light"]) { --paper-edge: rgb(50 37 20 / .16); --leaf-under: #c1bbb0; --gutter-a: .18; }
+  :root.paper-book:not([data-theme="light"]) :is(.leaf.l, .face, #flatF, #flatB) {
+    --ground: #bfbcb4; --ground-2: #c8c4bc; --surface: #cecac3; --raised: #d3d0cb; --sheet: #d0ccc4; --you-paper: #cbc7be;
+    --ink: #161619; --ink-2: #313236; --muted: #595b5f; --faint: #888789; --hair: rgb(22 22 25 / .08); --frame: rgb(22 22 25 / .12);
+    --accent: #985f19; --accent-soft: #ccc1af; --red: #a23a25; --red-soft: #d0beb5; --pen: #233267; --warm: #b47125;
+    --ok-ink: #185735; --key-ink: #654c00; --link-ink: #482e92; --glass: rgb(211 208 203 / .64);
+    --grain-o: .16; --grain-f: none; color-scheme: light; color: var(--ink);
+  }
+  :root.paper-book:not([data-theme="light"]) :is(.face, #flatF, #flatB) { --key: #cca43f; --q: #c67e72; --ok: #74a482; --link: #a28eb2; }
+}
+:root.paper-book[data-theme="dark"] { --paper-edge: rgb(50 37 20 / .16); --leaf-under: #c1bbb0; --gutter-a: .18; }
+:root.paper-book[data-theme="dark"] :is(.leaf.l, .face, #flatF, #flatB) {
+  --ground: #bfbcb4; --ground-2: #c8c4bc; --surface: #cecac3; --raised: #d3d0cb; --sheet: #d0ccc4; --you-paper: #cbc7be;
+  --ink: #161619; --ink-2: #313236; --muted: #595b5f; --faint: #888789; --hair: rgb(22 22 25 / .08); --frame: rgb(22 22 25 / .12);
+  --accent: #985f19; --accent-soft: #ccc1af; --red: #a23a25; --red-soft: #d0beb5; --pen: #233267; --warm: #b47125;
+  --ok-ink: #185735; --key-ink: #654c00; --link-ink: #482e92; --glass: rgb(211 208 203 / .64);
+  --grain-o: .16; --grain-f: none; color-scheme: light; color: var(--ink);
+}
+:root.paper-book[data-theme="dark"] :is(.face, #flatF, #flatB) { --key: #cca43f; --q: #c67e72; --ok: #74a482; --link: #a28eb2; }
+
+/* ---------- the book is paper: corners of 8 (square at the spine), a hairline round each leaf, the leaf under it
+   showing 2.5 at the sides and foot, the gutter's shade either side of the spine; no bezel or metal edge. It folds as
+   the app's does (the iPad app FoldingBook): the gutter goes by a quarter of the way, the hairline turns with the leaf
+   (an svg .rim that knotera.html draws on the leaf's outline), the left leaf's spine side rounds as the book shuts
+   (--hr), and the grip on the free edge stays ---------- */
+.paper-book .leaf.l { border-radius: 8px var(--hr, 0px) var(--hr, 0px) 8px; }
+.paper-book .face.front { border-radius: 0 8px 8px 0; }
+.paper-book .face.back, .paper-book .ground { border-radius: 8px; }
+.paper-book .bezel, .paper-book .edge, .paper-book .caption { display: none !important; }
+.paper-book .ground::before { content: ""; position: absolute; inset: 0 -2.5px -2.5px; z-index: -1; border-radius: 9px; background: var(--leaf-under); box-shadow: 0 0 0 .5px var(--paper-edge); }
+.paper-book .leaf.l::after, .paper-book #flatF > .fbox::after { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
+  --g: rgb(0 0 0 / calc(var(--gutter-a) * var(--gut, 1))); }
+.paper-book .leaf.l::after { box-shadow: inset .5px .5px 0 var(--paper-edge), inset 0 -.5px 0 var(--paper-edge); background: linear-gradient(270deg, var(--g), transparent 26px); }
+.paper-book #flatF > .fbox::after { background: linear-gradient(90deg, var(--g), transparent 26px); }
+.paper-book .rim { position: absolute; inset: 0; z-index: 9; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.paper-book .rim > * { fill: none; stroke: var(--paper-edge); stroke-width: 1px; }   /* half of it inside the cut: .5 */
+/* paper does not go dark like a screen as the book shuts (only the shadows fall on it); the leaf that turns has the
+   same paper on its back, a touch in shade; paper takes a little of the glass's gloss */
+.paper-book .off:not(.glass) { display: none; }
+.paper-book .off.glass { background: linear-gradient(rgb(0 0 0 / .04), rgb(0 0 0 / .04)), var(--you-paper); }
+.paper-book .gloss { background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .08) 50%, transparent 70%); }
+.paper-book #glossB { background-image: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .06) 47%, rgb(255 255 255 / .02) 52%, transparent 60%); }
+
+/* ---------- 「你的第 n 页」 is dotted paper: a dot every 22 (1.6 across, ink × .08) from 26 in, moving with the column ---------- */
+.paper-book #flatF { background: radial-gradient(circle at 0.8px 0.8px, color-mix(in srgb, var(--ink) 8%, transparent) .8px, transparent 1.1px) 26px var(--dots-y, 0px) / 22px 22px, var(--you-paper); }
+.paper-book .yhead b { font: 600 17px/1.2 var(--serif); letter-spacing: .02em; }
+.paper-book .yhead span { font-size: 13px; }
+
+/* the cards: notes in pen (Kaiti 16 / 1.72), a 疑问 not yet understood in ink-2 rather than red, the bar a short upright
+   stroke of the same marker, 「AI」 in amber on amber-soft */
+.paper-book .ytext { font: 16px/1.72 var(--kai); }
+.paper-book .q .ytext { color: var(--ink-2); }
+.paper-book .kind { font-size: 11px; }
+.paper-book .yn .bar { left: 6px; width: 5px; border-radius: 1px; background: color-mix(in srgb, var(--c) 90%, transparent);
+  clip-path: polygon(0 3px, 100% 0, 100% calc(100% - 3px), 0 100%); }
+.paper-book .yn:hover .bar, .paper-book .yn.lit .bar, .paper-book .yn.open .bar { left: 5px; width: 6px; }
+.paper-book .aib { background: var(--accent-soft); color: var(--accent); }
+.paper-book .askai { background: var(--pen); color: var(--surface); }
+.paper-book .ans-in .fq { color: var(--ink-2); }
+
+/* answers in Songti: the text 15 / 1.85, headings 600 */
+.paper-book .atext { font-family: var(--serif); font-size: 15px; line-height: 1.85; }
+.paper-book .atext :is(h1, h2, h3, h4, h5, h6) { font-family: var(--serif); font-weight: 600; }
+
+/* 「问这一页」: a glass capsule, its send button in pen */
+.paper-book .dock { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); }
+.paper-book .dock input { font-size: 15px; }
+.paper-book .dock button { background: var(--pen); color: var(--surface); }
+
+/* ---------- the source's tools float on the page, bottom right, and the book takes the height they had (a phone keeps
+   its bar: the folded book's own controls sit at that corner) ---------- */
+@media (min-width: 761px) {
+  .paper-book .source-tools { inset: auto 14px 14px auto; height: 46px; padding: 0 8px; border: 0; border-radius: 23px; background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 0 0 1px var(--hair), 0 8px 20px -12px rgb(0 0 0 / .4); }
+  .paper-book .source-tools + .scroller { bottom: 0; }
+  .paper-book .source-zoom { bottom: 56px; left: auto; right: 0; transform: none; }
+}
+
+/* the marks are marker strokes: knotera.html draws each line's shape (an svg in the .hl) when this class is on */
+.paper-book .hl { background: none; border-radius: 0; color: color-mix(in srgb, var(--c) 50%, transparent); }
+.paper-book .hl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* the margin: the title in Songti */
+.paper-book .vt, .paper-book .vt small, .paper-book .me { font-family: var(--serif); }

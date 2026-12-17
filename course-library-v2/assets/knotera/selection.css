@@ -1,0 +1,21 @@
+/* Geometry and font rules from the vendored PDF.js TextLayer, scoped to the reader. */
+.translation-text-layer { user-select:text; -webkit-user-select:text; cursor:text; }
+.translation-text-layer[data-loading] { cursor:progress; }
+.translation-text-layer.textLayer {
+  position:absolute; inset:0; overflow:clip; text-align:initial; line-height:1;
+  text-size-adjust:none; -webkit-text-size-adjust:none; forced-color-adjust:none;
+  transform-origin:0 0; --scale-round-x:1px; --scale-round-y:1px;
+  --min-font-size:1; --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv:calc(1 / var(--min-font-size));
+}
+.translation-text-layer.textLayer :is(span,br) { user-select:text; -webkit-user-select:text; color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0 0; line-height:1; }
+.translation-text-layer.textLayer > :not(.markedContent), .translation-text-layer.textLayer .markedContent span:not(.markedContent) {
+  --font-height:0; --scale-x:1; --rotate:0deg; font-size:calc(var(--text-scale-factor) * var(--font-height));
+  transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.translation-text-layer.textLayer .markedContent {display:contents}
+.translation-text-layer.textLayer[data-main-rotation="90"] {transform:rotate(90deg) translateY(-100%)}
+.translation-text-layer.textLayer[data-main-rotation="180"] {transform:rotate(180deg) translate(-100%,-100%)}
+.translation-text-layer.textLayer[data-main-rotation="270"] {transform:rotate(270deg) translateX(-100%)}
+.translation-text-layer br::selection {background:transparent}
+.hiddenCanvasElement {position:absolute;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none}

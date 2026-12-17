@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="496" viewBox="0 0 1200 496" role="img" aria-labelledby="title desc">
+  <title id="title">Knotera · Web</title>
+  <desc id="desc">The graph of x to the power n and its supremum on two intervals, side by side.</desc>
+  <defs>
+    <radialGradient id="desk" cx=".18" cy=".12" r=".93">
+      <stop stop-color="#ffedc6"/><stop offset=".58" stop-color="#ebdbc0"/><stop offset="1" stop-color="#d1bda0"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".92" y2=".5">
+      <stop stop-color="#fffefb"/><stop offset="1" stop-color="#fffcf4"/>
+    </linearGradient>
+    <linearGradient id="gutter">
+      <stop stop-color="#4b3316" stop-opacity="0"/><stop offset=".4" stop-color="#241607" stop-opacity=".13"/>
+      <stop offset=".5" stop-color="#100b07" stop-opacity=".38"/><stop offset=".54" stop-color="#241607" stop-opacity=".19"/><stop offset="1" stop-color="#4b3316" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.2" fill="#765f44" opacity=".26"/>
+    </pattern>
+    <filter id="shade" x="-30%" y="-40%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" font-family="Georgia, Times New Roman, serif" fill="#2f281f">
+    <rect x="0" y="0" width="1200" height="496" rx="22" fill="url(#desk)" />
+    <rect x="65" y="65" width="1075" height="410" rx="19" fill="#201508" opacity=".44" filter="url(#shade)"/>
+    <rect x="53" y="42" width="1094" height="423" rx="16" fill="#d9cfbd" stroke="#432d15" stroke-opacity=".48"/>
+    <rect x="55" y="39" width="1090" height="422" rx="14" fill="#f5eee1" stroke="#d9cfbd"/>
+    <rect x="57" y="36" width="1086" height="420" rx="13" fill="url(#paper)" />
+    <path d="M600 36h530q13 0 13 13v394q0 13-13 13H600Z" fill="#f5eee1"/>
+    <rect x="600" y="43" width="534" height="404" rx="8" fill="url(#dots)" />
+    <rect x="548" y="36" width="104" height="420" rx="0" fill="url(#gutter)" />
+    <path d="M501 36h35v72l-17.5-12-17.5 12Z" fill="#b65430"/>
+    <text x="114" y="91" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" fill="#765f44" letter-spacing="2.4">01   /   ANALYSIS</text>
+    <text x="668" y="91" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" fill="#765f44" letter-spacing="2.4">02   /   WEB</text>
+    <text x="112" y="162" font-size="51" font-style="italic">f<tspan dy="10" font-size="28">n</tspan><tspan dy="-10">(x) = x</tspan><tspan dy="-24" font-size="30">n</tspan></text>
+    <text x="367" y="157" font-size="26" fill="#765f44">0 ≤ <tspan font-style="italic">x</tspan> &lt; 1</text>
+    <g transform="translate(142 385)">
+      <path d="M0-181H353V0M0-90.5H353M176.5-181V0" stroke="#ded6c6" stroke-width="1.7" fill="none" stroke-dasharray="4 7"/>
+      <rect x="0" y="-36.2" width="353" height="36.2" rx="0" fill="#eca438" opacity=".24"/>
+      <path d="M0-191V0H370" stroke="#a69b88" stroke-width="2" fill="none" />
+      <g font-size="21" fill="#765f44"><text x="-23" y="-173">1</text><text x="-22" y="21">0</text><text x="347" y="28">1</text><text x="-23" y="-30" font-style="italic">ε</text></g>
+      <path d="M0 0L353-181" stroke="#a69b88" stroke-width="2.4" fill="none" />
+      <path d="M0 0C7.35 0 14.71 0 22.06 0C29.42 -0.01 36.77 -0.01 44.13 -0.04C51.48 -0.07 58.83 -0.12 66.19 -0.22C73.54 -0.32 80.9 -0.47 88.25 -0.71C95.6 -0.94 102.96 -1.27 110.31 -1.73C117.67 -2.19 125.02 -2.78 132.38 -3.58C139.73 -4.37 147.08 -5.37 154.44 -6.63C161.79 -7.89 169.15 -9.43 176.5 -11.31C183.85 -13.2 191.21 -15.44 198.56 -18.12C205.92 -20.8 213.27 -23.94 220.63 -27.62C227.98 -31.3 235.33 -35.53 242.69 -40.44C250.04 -45.34 257.4 -50.91 264.75 -57.27C272.1 -63.63 279.46 -70.79 286.81 -78.88C294.17 -86.97 301.52 -95.99 308.88 -106.1C316.23 -116.2 323.58 -127.39 330.94 -139.82C338.29 -152.25 345.65 -165.92 353 -181" stroke="#d88a26" stroke-width="3.8" fill="none" />
+      <path d="M0 0C7.35 0 14.71 0 22.06 0C29.42 0 36.77 0 44.13 0C51.48 0 58.83 0 66.19 0C73.54 0 80.9 0 88.25 0C95.6 0 102.96 0 110.31 0C117.67 0 125.02 0 132.38 0C139.73 0 147.08 0 154.44 -0.01C161.79 -0.01 169.15 -0.02 176.5 -0.04C183.85 -0.07 191.21 -0.1 198.56 -0.18C205.92 -0.26 213.27 -0.39 220.63 -0.64C227.98 -0.9 235.33 -1.28 242.69 -2.02C250.04 -2.75 257.4 -3.82 264.75 -5.73C272.1 -7.64 279.46 -10.37 286.81 -14.98C294.17 -19.59 301.52 -26.04 308.88 -36.46C316.23 -46.87 323.58 -61.18 330.94 -83.43C338.29 -105.68 345.65 -135.75 353 -181" stroke="#3157a3" stroke-width="5" fill="none" />
+      <circle cx="353" cy="-181" r="6.5" stroke="#3157a3" stroke-width="3" fill="#fffcf4"/>
+      <g font-size="19" font-style="italic"><text x="118" y="-103" fill="#765f44">n = 1</text><text x="201" y="-43" fill="#b1630b">4</text><text x="286" y="25" fill="#3157a3">12</text></g>
+    </g>
+    <g font-size="26" font-style="italic">
+      <text x="668" y="151">n = 12</text>
+      <path d="M781 143H1053" stroke="#ded6c6" stroke-width="5" fill="none" />
+      <path d="M781 143H861" stroke="#b1630b" stroke-width="5" fill="none" />
+      <circle cx="861" cy="143" r="10" fill="#b1630b" stroke="#fffcf4" stroke-width="3"/>
+    </g>
+    <path d="M469.3 312C542 313 561 291 579 251S622 216 662 216" stroke="#c14928" stroke-width="2.8" fill="none" />
+    <circle cx="469.3" cy="312" r="7" fill="#c14928" stroke="#fffcf4" stroke-width="3"/>
+    <g font-size="32">
+      <text x="685" y="225">[0, 1)</text><text x="848" y="225" fill="#c14928">sup <tspan font-style="italic">x</tspan><tspan dy="-16" font-size="19">12</tspan><tspan dy="16"> = 1</tspan></text>
+      <path d="M670 257H1053" stroke="#ded6c6" stroke-width="1.5" fill="none" />
+      <text x="685" y="311">[0, 0.8]</text><text x="848" y="311" fill="#3157a3">0.8<tspan dy="-16" font-size="19">12</tspan><tspan dy="16"> ≈ 0.069</tspan></text>
+      <path d="M843 323Q923 319 1035 323" stroke="#edb543" stroke-width="9" fill="none" opacity=".52"/>
+    </g>
+    <g font-size="21" font-style="italic">
+      <path d="M676 391h54" stroke="#3157a3" stroke-width="4" fill="none" />
+      <text x="747" y="397" fill="#3157a3">n = 12</text>
+      <rect x="880" y="379" width="54" height="17" rx="2" fill="#efa934" opacity=".35"/>
+      <text x="949" y="396" fill="#b1630b">ε = 0.2</text>
+    </g>
+  </g>
+</svg>

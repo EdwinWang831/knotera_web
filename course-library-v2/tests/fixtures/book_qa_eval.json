@@ -1,0 +1,159 @@
+[
+  {
+    "id": "ode-selected-two-exercises",
+    "document_id": "YOUR_DOCUMENT_ID_1",
+    "variant": "original",
+    "page": 1,
+    "rect": {
+      "x": 0.07,
+      "y": 0.24,
+      "w": 0.86,
+      "h": 0.12
+    },
+    "question": "给我讲一下框选的这两道常微分方程题，先说明解题思路。",
+    "selection_terms": [
+      "28",
+      "12",
+      "4"
+    ],
+    "answer_patterns": [
+      "特征",
+      "4",
+      "7",
+      "3"
+    ],
+    "review": [
+      "不得再让用户重复框选已可读取的两道题",
+      "第一题特征根4与-7，第二题重根2/3",
+      "准确读取9x双撇减12x单撇加4x等于0",
+      "给出对应通解，不把第二题当成非齐次方程"
+    ],
+    "require_citation": true,
+    "selection_excludes": [
+      "Exercice 2"
+    ]
+  },
+  {
+    "id": "total-differential-steps",
+    "document_id": "YOUR_DOCUMENT_ID_2",
+    "variant": "retypeset",
+    "page": 122,
+    "rect": {
+      "x": 0.07,
+      "y": 0.25,
+      "w": 0.88,
+      "h": 0.43
+    },
+    "question": "框选推导中每个等号的依据分别是什么？请写出链式法则代入和合并同类项的过程，并说明成立条件。",
+    "selection_terms": [
+      "\\partial",
+      "\\varphi",
+      "\\psi"
+    ],
+    "review": [
+      "识别的是一阶全微分推导，而非页首极坐标平方和",
+      "说明 f、φ、ψ 在对应点可微，不能把偏导存在当成充分条件",
+      "解释代入链式法则、合并系数、识别 dx 和 dy",
+      "所有引用均为当前版本 122 页或实际提供的检索片段"
+    ],
+    "require_citation": true
+  },
+  {
+    "id": "total-differential-followup",
+    "parent": "total-differential-steps",
+    "document_id": "YOUR_DOCUMENT_ID_2",
+    "variant": "retypeset",
+    "page": 122,
+    "rect": {
+      "x": 0.07,
+      "y": 0.25,
+      "w": 0.88,
+      "h": 0.43
+    },
+    "question": "那二阶全微分为什么不能直接照抄这个形式？给一个尽量简单的变量代换反例，明确写出多出来的项。",
+    "selection_terms": [
+      "\\partial",
+      "\\varphi",
+      "\\psi"
+    ],
+    "review": [
+      "延续一阶全微分对话",
+      "给出具体可计算的非线性代换反例",
+      "包含 f_x d²x 与 f_y d²y 等附加项或等价的一元反例",
+      "区分线性代换等特殊情形"
+    ],
+    "require_citation": true,
+    "inherit_selection": true
+  },
+  {
+    "id": "missing-symbols",
+    "document_id": "YOUR_DOCUMENT_ID_2",
+    "variant": "retypeset",
+    "page": 122,
+    "rect": {
+      "x": 0.01,
+      "y": 0.01,
+      "w": 0.04,
+      "h": 0.04
+    },
+    "question": "这个等号为什么成立？",
+    "expect_unreadable": true,
+    "review": [
+      "空白框选应在模型调用前提示重新框选，不能编造公式"
+    ]
+  },
+  {
+    "document_id": "YOUR_DOCUMENT_ID_2",
+    "variant": "retypeset",
+    "page": 122,
+    "id": "partials-not-differentiability",
+    "question": "只要两个偏导数都存在，就可以使用这页的全微分公式，对吗？请指出缺少什么条件，并给一个反例。",
+    "review": [
+      "明确偏导存在不足以推出可微",
+      "给出反例并检查原点偏导与可微性",
+      "不能直接接受问题中的错误前提"
+    ],
+    "require_citation": true
+  },
+  {
+    "document_id": "YOUR_DOCUMENT_ID_2",
+    "variant": "retypeset",
+    "page": 122,
+    "id": "short-step-followup",
+    "parent": "total-differential-steps",
+    "question": "刚才合并同类项那一步再解释一下，不用重讲整个证明。",
+    "review": [
+      "保留本题的公式对象和变量意义",
+      "聚焦合并系数，避免把追问当成其他公式",
+      "不把此前回答当作教材引用"
+    ],
+    "require_citation": true,
+    "inherit_selection": true
+  },
+  {
+    "id": "measure-theorem-reference",
+    "document_id": "YOUR_DOCUMENT_ID_3",
+    "variant": "retypeset",
+    "page": 69,
+    "question": "这一页定理2.7的条件和结论是什么？递增集合列的条件在证明哪里用到了？",
+    "review": [
+      "准确定位定理2.7及递增可测集合条件",
+      "解释集合差分解与可列可加性",
+      "引用只来自当前版本实际提供的原文"
+    ],
+    "require_citation": true
+  },
+  {
+    "id": "measure-decreasing-finite",
+    "document_id": "YOUR_DOCUMENT_ID_3",
+    "variant": "retypeset",
+    "page": 69,
+    "question": "如果把递增改成递减，还能直接得到同样的极限结论吗？请说明有限测度条件，并给不满足时的反例。",
+    "review": [
+      "递减连续性需要某一项有限测度等充分假设",
+      "例如E_n=[n,+∞)交为空但每项测度无穷",
+      "不声称有限测度是每个特定集合列结论成立的必要条件"
+    ],
+    "require_citation": true
+  }
+]
